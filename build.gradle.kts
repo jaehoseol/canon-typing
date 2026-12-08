@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.jaehoseol"
-version = "0.2.0"
+version = "0.2.1"
 
 repositories {
     mavenCentral()
@@ -41,6 +41,10 @@ intellijPlatform {
             untilBuild = provider { null }
         }
         changeNotes = """
+            <h4>0.2.1</h4>
+            <ul>
+                <li>Load MIDI Score: replaced a deprecated file chooser API with the OS file dialog.</li>
+            </ul>
             <h4>0.2.0</h4>
             <ul>
                 <li>Auto-Tempo option: steady tempo when typing fast.</li>

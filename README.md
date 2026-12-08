@@ -28,7 +28,7 @@ JDK 21이 필요합니다.
 ./gradlew buildPlugin
 ```
 
-`build/distributions/canon-typing-0.2.0.zip` 이 생깁니다.
+`build/distributions/canon-typing-0.2.1.zip` 이 생깁니다.
 PyCharm → Settings → Plugins → ⚙ → **Install Plugin from Disk...** 로 설치하세요.
 
 ## 메뉴 (Tools > Canon Typing)
@@ -62,7 +62,7 @@ PyCharm → Settings → Plugins → ⚙ → **Install Plugin from Disk...** 로
    ```bash
    ./gradlew buildPlugin          # -PjavaVersion 없이, JDK 21로
    ```
-2. 올릴 파일은 소스가 아니라 **`build/distributions/canon-typing-0.2.0.zip`** 입니다.
+2. 올릴 파일은 소스가 아니라 **`build/distributions/canon-typing-0.2.1.zip`** 입니다.
 3. (선택) 올리기 전 호환성 검사: `./gradlew verifyPlugin` — 여러 IDE 버전을 내려받아 검사하므로 시간이 걸립니다.
 4. plugins.jetbrains.com 에 로그인 → 플러그인 추가 → zip 업로드 → 판매자 프로필, 라이선스(MIT), 태그 등을 입력 → 검수 대기.
 5. 두 번째 업로드부터는 버전을 올려서(`build.gradle.kts`의 `version`) 같은 방식으로 올리거나,
