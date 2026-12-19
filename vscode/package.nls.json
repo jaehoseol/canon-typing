@@ -1,0 +1,15 @@
+{
+  "cmd.toggle": "Turn On/Off",
+  "cmd.toggleAutoTempo": "Toggle Auto-Tempo",
+  "cmd.autoTempoSettings": "Auto-Tempo Settings...",
+  "cmd.restart": "Restart from the Beginning",
+  "cmd.playTestSound": "Play Test Sound",
+  "cmd.loadMidi": "Load MIDI Score...",
+  "cmd.useBuiltIn": "Use Built-in Score",
+  "cmd.openPanel": "Open Sound Panel",
+  "cfg.enabled": "Play the next beat of the score on every keystroke in the editor.",
+  "cfg.volume": "Master volume (0 to 1).",
+  "cfg.autoTempo.enabled": "When you type faster than the threshold, ignore the exact keystroke timing and play at a steady tempo instead. When off, every keystroke plays exactly one beat.",
+  "cfg.autoTempo.keysPerSecond": "Typing speed (keys per second, averaged over the last 2 seconds) above which auto-tempo takes over. It lets go again when the speed falls to half of this value.",
+  "cfg.autoTempo.bpm": "Tempo used while auto-tempo is locked (beats per minute)."
+}

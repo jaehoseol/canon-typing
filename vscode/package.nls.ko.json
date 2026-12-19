@@ -1,0 +1,15 @@
+{
+  "cmd.toggle": "켜기/끄기",
+  "cmd.toggleAutoTempo": "오토 템포 켜기/끄기",
+  "cmd.autoTempoSettings": "오토 템포 설정...",
+  "cmd.restart": "처음부터 다시 시작",
+  "cmd.playTestSound": "테스트 소리 재생",
+  "cmd.loadMidi": "MIDI 악보 불러오기...",
+  "cmd.useBuiltIn": "내장 악보 사용",
+  "cmd.openPanel": "소리 패널 열기",
+  "cfg.enabled": "에디터에서 키를 칠 때마다 악보의 다음 박자를 연주합니다.",
+  "cfg.volume": "전체 음량 (0~1).",
+  "cfg.autoTempo.enabled": "기준보다 빠르게 치면 키를 치는 타이밍과 상관없이 일정한 박자로 연주합니다. 꺼 두면 키 한 번에 정확히 한 박자입니다.",
+  "cfg.autoTempo.keysPerSecond": "오토 템포가 걸리는 타자 속도 (최근 2초 평균, 키/초). 이 값의 절반 이하로 느려지면 다시 풀립니다.",
+  "cfg.autoTempo.bpm": "오토 템포가 걸려 있는 동안의 박자 (BPM)."
+}
