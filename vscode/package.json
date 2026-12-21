@@ -2,7 +2,7 @@
   "name": "canon-typing",
   "displayName": "Canon Typing",
   "description": "Every keystroke plays the next beat of Pachelbel's Canon in D — notes and chords, synthesized piano, with optional auto-tempo.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "jaehoseol",
   "license": "MIT",
   "icon": "images/icon.png",

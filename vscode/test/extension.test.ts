@@ -203,12 +203,17 @@ test('끄면 소리가 나지 않고, 다시 켜면 이어서 연주한다 (곡�
   assert.equal(plays()[0].step, 2);
 });
 
-test('브라우저가 소리를 막은 상태(suspended)면 곡을 넘기지 않고 "소리 켜기" 안내', async () => {
+test('브라우저가 소리를 막은 상태(suspended)면: 먼저 웹 뷰에 허용 재시도를 시키고, 안 풀리면 곡을 넘기지 않고 "소리 켜기" 안내', async () => {
   openView('suspended');
   posted.length = 0;
   type(); await sleep(30); type();
   assert.equal(plays().length, 0);
-  assert.equal(infos.filter((m) => m.includes('Enable sound')).length, 1);
+  assert.ok(posted.some((m) => m.type === 'wake'), '타자를 치면 웹 뷰에 wake를 보낸다');
+  assert.equal(infos.filter((m) => m.includes('Enable sound')).length, 0, '처음 잠깐은 안내를 미룬다');
+  await sleep(1600);
+  type(); await sleep(30); type();
+  assert.equal(plays().length, 0);
+  assert.equal(infos.filter((m) => m.includes('Enable sound')).length, 1, '그래도 안 풀리면 안내는 한 번만');
   receive!({ type: 'state', state: 'running' });
   await sleep(30);
   type();
@@ -282,6 +287,19 @@ test('웹 뷰의 켜기/끄기 버튼은 확장의 toggle 명령을 실행한다
   receive!({ type: 'command', id: 'toggle' });
   await sleep(10);
   assert.equal(config['canonTyping.enabled'], false);
+});
+
+test('wake로 소리가 풀리면(자동 허용) 안내 없이 바로 연주한다', async () => {
+  openView('suspended');
+  posted.length = 0;
+  type(); await sleep(30);
+  assert.ok(posted.some((m) => m.type === 'wake'));
+  receive!({ type: 'state', state: 'running' }); // 웹 뷰가 resume()에 성공했다고 알림
+  await sleep(30);
+  type();
+  assert.equal(plays().length, 1);
+  assert.equal(plays()[0].step, 1);
+  assert.equal(infos.filter((m) => m.includes('Enable sound')).length, 0);
 });
 
 test('Tab/들여쓰기 Backspace는 활성 에디터의 탭 크기에 맞춰 한 박자로 센다', async () => {

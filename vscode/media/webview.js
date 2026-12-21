@@ -106,6 +106,9 @@
       case 'stop':
         engine.stopAll();
         break;
+      case 'wake': // 확장이 "타자를 치고 있으니 소리 허용을 다시 시도해 보라"고 알린다
+        resume();
+        break;
     }
   });
 

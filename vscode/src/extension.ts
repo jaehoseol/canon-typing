@@ -11,6 +11,8 @@ import { fmt, stringsFor } from './strings';
 import { TempoLock } from './tempoLock';
 
 const KEY_DEDUP_MS = 20; // 같은 키 입력이 여러 이벤트로 들어와도 한 번으로 센다
+const WAKE_GRACE_MS = 1500; // 소리가 막혀 있어도 이 시간 동안은 자동 허용을 기다리며 안내를 미룬다
+const WAKE_THROTTLE_MS = 250;
 const MIDI_KEY = 'canonTyping.midiUri';
 
 export function activate(context: vscode.ExtensionContext): void {
@@ -24,6 +26,8 @@ export function activate(context: vscode.ExtensionContext): void {
   let lastKeyAt = -Infinity;
   let hinted = false;
   let lastStep = 0;
+  let firstBlockedAt = 0;
+  let lastWakeAt = -Infinity;
 
   const audio = new AudioViewProvider(
     context.extensionUri,
@@ -83,9 +87,23 @@ export function activate(context: vscode.ExtensionContext): void {
     }
   }
 
+  /**
+   * 소리가 막혀 있으면(VS Code를 켠 직후에는 보통 그렇다) 웹 뷰에게 허용을 다시 시도하게 한다.
+   * 타자를 치는 중이라 브라우저가 허용해 줄 수 있다. 잠깐 기다려도 안 풀릴 때만 사용자에게 안내한다.
+   */
+  function whenBlocked(): void {
+    const now = performance.now();
+    if (audio.isReady()) {
+      if (now - lastWakeAt >= WAKE_THROTTLE_MS) { lastWakeAt = now; audio.wake(); }
+      if (firstBlockedAt === 0) firstBlockedAt = now;
+      if (now - firstBlockedAt < WAKE_GRACE_MS) return;
+    }
+    hintAudio();
+  }
+
   function playBeat(): void {
     if (!isEnabled()) return;
-    if (!audio.canSound()) { hintAudio(); return; }
+    if (!audio.canSound()) { whenBlocked(); return; }
     const beat = player.next();
     lastStep = beat.step;
     audio.play(beat, tempo.isLocked(), tempo.getBpm());
@@ -101,7 +119,7 @@ export function activate(context: vscode.ExtensionContext): void {
   }
 
   audio.onAudioState((state) => {
-    if (state === 'running') hinted = false;
+    if (state === 'running') { hinted = false; firstBlockedAt = 0; }
     updateStatusBar();
   });
 
@@ -184,7 +202,7 @@ export function activate(context: vscode.ExtensionContext): void {
   });
 
   reg('canonTyping.playTestSound', () => {
-    if (!audio.canSound()) { hinted = false; hintAudio(); return; }
+    if (!audio.canSound()) { audio.wake(); hinted = false; hintAudio(); return; }
     const notes = parseNotes('D3 D4 F#4 A4');
     audio.play({ notes, gains: gains(notes), step: lastStep, total: player.getScore().steps.length }, false, tempo.getBpm());
   });

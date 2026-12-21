@@ -104,6 +104,11 @@ export class AudioViewProvider implements vscode.WebviewViewProvider, vscode.Dis
     this.post({ type: 'status', ...s });
   }
 
+  /** 소리가 막혀 있을 때 웹 뷰에게 다시 허용을 시도하게 한다 (타자 입력 직후라 브라우저가 허용해 줄 수 있다) */
+  wake(): void {
+    if (this.ready) void this.view?.webview.postMessage({ type: 'wake' });
+  }
+
   stop(): void {
     if (this.ready) void this.view?.webview.postMessage({ type: 'stop' });
   }
