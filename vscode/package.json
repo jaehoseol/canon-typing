@@ -1,0 +1,53 @@
+{
+  "name": "canon-typing",
+  "displayName": "Canon Typing",
+  "description": "Every keystroke plays the next beat of Pachelbel's Canon in D — notes and chords, synthesized piano, with optional auto-tempo.",
+  "version": "0.1.0",
+  "publisher": "jaehoseol",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": { "type": "git", "url": "https://github.com/jaehoseol/canon-typing.git" },
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "keywords": ["music", "piano", "typing", "canon", "pachelbel", "sound", "fun"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "canonTyping.toggle", "title": "%cmd.toggle%", "category": "Canon Typing" },
+      { "command": "canonTyping.toggleAutoTempo", "title": "%cmd.toggleAutoTempo%", "category": "Canon Typing" },
+      { "command": "canonTyping.autoTempoSettings", "title": "%cmd.autoTempoSettings%", "category": "Canon Typing" },
+      { "command": "canonTyping.restart", "title": "%cmd.restart%", "category": "Canon Typing" },
+      { "command": "canonTyping.playTestSound", "title": "%cmd.playTestSound%", "category": "Canon Typing" },
+      { "command": "canonTyping.loadMidi", "title": "%cmd.loadMidi%", "category": "Canon Typing" },
+      { "command": "canonTyping.useBuiltIn", "title": "%cmd.useBuiltIn%", "category": "Canon Typing" },
+      { "command": "canonTyping.openPanel", "title": "%cmd.openPanel%", "category": "Canon Typing" }
+    ],
+    "views": {
+      "explorer": [
+        { "type": "webview", "id": "canonTyping.audio", "name": "Canon Typing" }
+      ]
+    },
+    "configuration": {
+      "title": "Canon Typing",
+      "properties": {
+        "canonTyping.enabled": { "type": "boolean", "default": true, "description": "%cfg.enabled%" },
+        "canonTyping.volume": { "type": "number", "default": 1, "minimum": 0, "maximum": 1, "description": "%cfg.volume%" },
+        "canonTyping.autoTempo.enabled": { "type": "boolean", "default": false, "description": "%cfg.autoTempo.enabled%" },
+        "canonTyping.autoTempo.keysPerSecond": { "type": "number", "default": 1, "minimum": 0.2, "maximum": 10, "description": "%cfg.autoTempo.keysPerSecond%" },
+        "canonTyping.autoTempo.bpm": { "type": "number", "default": 80, "minimum": 30, "maximum": 240, "description": "%cfg.autoTempo.bpm%" }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "tsc -p . && node --test \"out/test/*.test.js\"",
+    "package": "tsc -p . && vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.5.0"
+  }
+}
