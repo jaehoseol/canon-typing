@@ -112,8 +112,10 @@ export function activate(context: vscode.ExtensionContext): void {
     if (e.reason !== undefined) return; // undo / redo
     if (e.contentChanges.length === 0) return;
     if (e.document.uri.scheme === 'output') return;
-    if (vscode.window.activeTextEditor?.document !== e.document) return;
-    if (!isTypingChange(e.contentChanges)) return;
+    const editor = vscode.window.activeTextEditor;
+    if (!editor || editor.document !== e.document) return;
+    const tabSize = editor.options?.tabSize;
+    if (!isTypingChange(e.contentChanges, typeof tabSize === 'number' ? tabSize : 4)) return;
     onKey();
   }));
 

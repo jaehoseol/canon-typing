@@ -31,7 +31,7 @@ let openDialogResult: unknown[] | undefined;
 const docA = { uri: { scheme: 'file' } };
 const docB = { uri: { scheme: 'file' } };
 const docOut = { uri: { scheme: 'output' } };
-let active: { document: unknown } | undefined = { document: docA };
+let active: { document: unknown; options?: { tabSize?: unknown } } | undefined = { document: docA };
 
 const fakeVscode = {
   env: { language: 'en' },
@@ -282,4 +282,21 @@ test('웹 뷰의 켜기/끄기 버튼은 확장의 toggle 명령을 실행한다
   receive!({ type: 'command', id: 'toggle' });
   await sleep(10);
   assert.equal(config['canonTyping.enabled'], false);
+});
+
+test('Tab/들여쓰기 Backspace는 활성 에디터의 탭 크기에 맞춰 한 박자로 센다', async () => {
+  openView();
+  posted.length = 0;
+  active = { document: docA, options: { tabSize: 4 } };
+  type([{ text: '    ', rangeLength: 0 }]); await sleep(30);   // Tab
+  type([{ text: '', rangeLength: 4 }]); await sleep(30);       // 들여쓰기 위 Backspace
+  assert.equal(plays().length, 2);
+
+  active = { document: docA, options: { tabSize: 2 } };        // 탭 크기 2: 스페이스 4칸 삽입은 Tab이 아니다
+  type([{ text: '    ', rangeLength: 0 }]); await sleep(30);
+  assert.equal(plays().length, 2);
+
+  active = { document: docA, options: { tabSize: 'auto' } };   // 숫자가 아니면 기본 4
+  type([{ text: '    ', rangeLength: 0 }]);
+  assert.equal(plays().length, 3);
 });

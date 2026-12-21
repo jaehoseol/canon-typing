@@ -5,24 +5,21 @@ export interface ChangeLike {
 }
 
 const ENTER_WITH_INDENT = /^\r?\n[ \t]*$/;
+const WHITESPACE_ONLY = /^[ \t]+$/;
 
 /**
- * VS Code는 "키가 눌렸다"는 이벤트를 확장에 주지 않는다. 대신 문서가 어떻게 바뀌었는지를 보고
- * 사람이 키를 한 번 친 것으로 보이는 변화만 골라낸다.
- *
- *  - 글자 1~2개 입력 (한글 조합 중 바뀌는 글자, 괄호 자동 닫기 "()" 포함)
- *  - Enter (자동 들여쓰기 포함)
- *  - Backspace/Delete 한 글자
- *  - 멀티 커서면 모든 변화가 위 조건을 만족해야 한다
- * 붙여넣기, 자동완성/코파일럿 수락, 포맷터, 찾아 바꾸기처럼 한 번에 많이 바뀌는 변화는 키 입력이 아니므로 제외한다.
+ * @param tabSize 에디터의 탭 크기. Tab 키는 스페이스를 탭 칸 수만큼(최대) 넣고, 들여쓰기 위의 Backspace/Shift+Tab은
+ *                그만큼을 지우므로, 이 크기 이하의 공백 입력/삭제는 키 한 번으로 본다.
  */
-export function isTypingChange(changes: readonly ChangeLike[]): boolean {
+export function isTypingChange(changes: readonly ChangeLike[], tabSize = 4): boolean {
   if (changes.length === 0) return false;
-  return changes.every(isSingleKeyChange);
+  const tab = Math.max(1, Math.min(16, Math.floor(tabSize) || 4));
+  return changes.every((c) => isSingleKeyChange(c, tab));
 }
 
-function isSingleKeyChange(c: ChangeLike): boolean {
-  if (c.text.length === 0) return c.rangeLength === 1; // Backspace / Delete
+function isSingleKeyChange(c: ChangeLike, tab: number): boolean {
+  if (c.text.length === 0) return c.rangeLength >= 1 && c.rangeLength <= tab; // Backspace / Delete / Shift+Tab
   if (ENTER_WITH_INDENT.test(c.text)) return true;
+  if (c.text.length <= tab && WHITESPACE_ONLY.test(c.text)) return true;       // Tab
   return c.text.length <= 2 && !c.text.includes('\n');
 }
